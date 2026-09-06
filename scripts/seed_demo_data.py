@@ -85,35 +85,41 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "In Progress",
             "created_offset_hours": 0.8,
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "Critical",
-                "sentiment": "Urgent",
+                "sentiment": "Frustrated",
                 "reasoning": "Production data synchronization pipeline interrupted immediately following software deployment. High operational impact."
             },
             "rag": {
-                "suggested_response": "Hello Elena,\n\nWe have initiated an expedited technical escalation regarding your v2.4 webhook sync errors. Our engineering on-call has isolated a schema mismatch on the receiver payload. Please review our Technical FAQ on rollback procedures while we deploy hotfix v2.4.1.",
-                "retrieved_sources": ["Technical FAQ — System Outages & Recovery", "Technical FAQ — API Integrations"]
+                "suggested_response": "Hello Elena,\n\nWe have initiated an expedited technical escalation regarding your v2.4 webhook sync errors. Our engineering on-call has isolated a schema mismatch on the receiver payload. Please review our Technical Support and System FAQ on 500 errors while we deploy hotfix v2.4.1.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (Troubleshooting 500 Internal Server Errors and Outages)",
+                    "Technical Support and System FAQ (API Limits and Rate Throttling)"
+                ]
             },
             "resolution": None
         },
         {
             # Ticket 2: High — 12h target, elapsed 2.5h (20.8% used) -> ON TRACK
             "customer_name": "Marcus Vance (CloudScale Logistics)",
-            "subject": "Discrepancy in monthly metered compute usage invoice",
-            "description": "Our August invoice #INV-8821 lists 14,200 compute-hours, but our internal telemetry records only 11,800 compute-hours. Could you please reconcile the billing breakdown?",
+            "subject": "Discrepancy in monthly compute usage on August invoice",
+            "description": "Our August invoice #INV-8821 lists 14,200 compute-hours, but our internal monitoring dashboard records only 11,800. Could you please reconcile the invoice line items?",
             "status": "AI Analyzed",
             "created_offset_hours": 2.5,
             "analysis": {
-                "category": "Billing & Payments",
-                "department": "Billing",
+                "category": "Billing and Payments",
+                "department": "Billing Support",
                 "priority": "High",
                 "sentiment": "Neutral",
-                "reasoning": "Usage reporting discrepancy on high-tier monthly invoice. Requires ledger audit between billing and telemetry systems."
+                "reasoning": "Invoice line item dispute on high-tier monthly statement. Requires ledger audit between billing records and telemetry data."
             },
             "rag": {
-                "suggested_response": "Dear Marcus,\n\nThank you for reaching out. Under our Billing Policy (Section 3.2), metered compute usage is audited against raw infrastructure event logs. We have pulled your August ingestion logs to reconcile the 2,400 compute-hour variance and will follow up shortly.",
-                "retrieved_sources": ["Billing Policy — Metered Usage Billing", "Billing Policy — Invoice Reconciliation"]
+                "suggested_response": "Dear Marcus,\n\nThank you for reaching out. Under our Billing and Payment Policy (Invoices and Receipts), itemized receipts with tax and line-item details are generated for every transaction. We have pulled your August billing ledger to reconcile the 2,400 compute-hour variance.",
+                "retrieved_sources": [
+                    "Billing and Payment Policy (Invoices and Receipts)",
+                    "Billing and Payment Policy (Billing Cycles)"
+                ]
             },
             "resolution": None
         },
@@ -125,15 +131,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "AI Analyzed",
             "created_offset_hours": 3.0,
             "analysis": {
-                "category": "Account Management",
-                "department": "Account Management",
+                "category": "Account and Login",
+                "department": "Account Support",
                 "priority": "Medium",
                 "sentiment": "Neutral",
-                "reasoning": "Standard enterprise authentication maintenance with 14-day lead time. Zero current service interruption."
+                "reasoning": "Standard enterprise authentication maintenance with 14-day lead time. Zero active service interruption."
             },
             "rag": {
-                "suggested_response": "Hi Sarah,\n\nRotating your SAML signing certificate can be executed without downtime. In your Admin Console under Security > SSO > SAML 2.0, you can upload the secondary X.509 certificate in advance before making it primary.",
-                "retrieved_sources": ["Account FAQ — Single Sign-On (SSO)", "Account FAQ — Security Credentials"]
+                "suggested_response": "Hi Sarah,\n\nRotating your SAML signing certificate can be executed smoothly. In your Admin Console under Security > SSO > SAML 2.0, you can upload the secondary X.509 certificate in advance before making it primary per our Account Access and Security FAQ.",
+                "retrieved_sources": [
+                    "Account Access and Security FAQ (User Roles and Access Permissions)",
+                    "Account Access and Security FAQ (Two-Factor Authentication (2FA))"
+                ]
             },
             "resolution": None
         },
@@ -145,15 +154,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "In Progress",
             "created_offset_hours": 6.0,
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "Medium",
                 "sentiment": "Frustrated",
                 "reasoning": "Heavy query causing worker timeout during large report generation. Non-critical backend query optimization required."
             },
             "rag": {
-                "suggested_response": "Hello Liam,\n\nThank you for reporting this issue. For record sets exceeding 5,000 entries, our system defaults to asynchronous background export. You can schedule the export via Reports > Async Export to receive a direct download link by email.",
-                "retrieved_sources": ["Technical FAQ — Data Export & Reporting", "Technical FAQ — Rate Limits & Timeouts"]
+                "suggested_response": "Hello Liam,\n\nThank you for reporting this issue. Under our Technical Support and System FAQ, CSV uploads and exports must adhere to file and buffer size limits. For record sets exceeding 5,000 entries, our asynchronous background export ensures timeout-free delivery.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (Supported File Formats and Upload Limits)",
+                    "Technical Support and System FAQ (API Limits and Rate Throttling)"
+                ]
             },
             "resolution": None
         },
@@ -165,15 +177,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "AI Analyzed",
             "created_offset_hours": 8.0,
             "analysis": {
-                "category": "General Inquiry",
-                "department": "Product & Account",
+                "category": "Subscription",
+                "department": "Subscription Support",
                 "priority": "Low",
                 "sentiment": "Positive",
                 "reasoning": "Commercial expansion inquiry from an existing enterprise client. Informational request with long-range timeline."
             },
             "rag": {
-                "suggested_response": "Hello Amina,\n\nWe are delighted to support your team's expansion! Under Section 4 of our Subscription Policy, additional enterprise seats are added immediately and billed on a prorated basis through the remainder of your annual contract term.",
-                "retrieved_sources": ["Subscription Policy — Enterprise Licensing", "Billing Policy — Prorated Adjustments"]
+                "suggested_response": "Hello Amina,\n\nWe are delighted to support your team's expansion! Under Section 2 of our Subscription Plans and Upgrade Policy (Upgrading Your Subscription), account upgrades take effect immediately with prorated billing for the remainder of your billing cycle.",
+                "retrieved_sources": [
+                    "Subscription Plans and Upgrade Policy (Subscription Tiers and Features)",
+                    "Subscription Plans and Upgrade Policy (Upgrading Your Subscription)"
+                ]
             },
             "resolution": None
         },
@@ -198,15 +213,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "In Progress",
             "created_offset_hours": 3.3,
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "Critical",
                 "sentiment": "Frustrated",
                 "reasoning": "High-urgency medical workflow affected. SLA consumption at 82.5%. Immediate senior engineer intervention required to avert breach."
             },
             "rag": {
-                "suggested_response": "Carlos,\n\nOur site reliability team has been paged with highest priority regarding the clinician OAuth timeouts. We have routed traffic through our secondary auth cluster while reviewing edge ingress logs.",
-                "retrieved_sources": ["Technical FAQ — System Outages & Recovery", "Account FAQ — Single Sign-On (SSO)"]
+                "suggested_response": "Carlos,\n\nOur site reliability team has been paged with highest priority regarding the clinician OAuth timeouts. We have routed traffic through our secondary cluster while inspecting error logs per our Technical Support and System FAQ.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (Troubleshooting 500 Internal Server Errors and Outages)",
+                    "Account Access and Security FAQ (Account Lockout Policy)"
+                ]
             },
             "resolution": None
         },
@@ -218,15 +236,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "In Progress",
             "created_offset_hours": 10.2,
             "analysis": {
-                "category": "Billing & Payments",
-                "department": "Billing",
+                "category": "Billing and Payments",
+                "department": "Billing Support",
                 "priority": "High",
                 "sentiment": "Frustrated",
                 "reasoning": "Double-billing error with high customer agitation. SLA window closing within 1.8 hours. Prioritize credit card refund processing."
             },
             "rag": {
-                "suggested_response": "Dear Rachel,\n\nWe sincerely apologize for the duplicate charge on invoice #INV-9821. Under Section 2.1 of our Refund Policy, accidental duplicate payments are reversed immediately. We have queued the $897 credit back to your card ending in 4108.",
-                "retrieved_sources": ["Refund Policy — Duplicate Charges", "Billing Policy — Payment Processing"]
+                "suggested_response": "Dear Rachel,\n\nWe sincerely apologize for the duplicate charge on invoice #INV-9821. Under Section 4 of our Refund and Cancellation Policy (Duplicate and Erroneous Charges), duplicate transactions are verified and refunded immediately.",
+                "retrieved_sources": [
+                    "Refund and Cancellation Policy (Duplicate and Erroneous Charges)",
+                    "Billing and Payment Policy (Updating Payment Details)"
+                ]
             },
             "resolution": None
         },
@@ -238,15 +259,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "AI Analyzed",
             "created_offset_hours": 20.5,
             "analysis": {
-                "category": "Account Management",
-                "department": "Account Management",
+                "category": "Account and Login",
+                "department": "Account Support",
                 "priority": "Medium",
                 "sentiment": "Neutral",
                 "reasoning": "Permission signature on S3 presigned URL expired or misconfigured. Approaching 85% of SLA window."
             },
             "rag": {
-                "suggested_response": "Hi Zackary,\n\nAudit log export download links expire after 4 hours for security. We have regenerated a fresh 24-hour presigned URL for your compliance team and verified the IAM permission policies.",
-                "retrieved_sources": ["Account FAQ — Security Credentials", "Account FAQ — Data Retention & Logs"]
+                "suggested_response": "Hi Zackary,\n\nUnder our Account Access and Security FAQ, administrator sessions and security exports expire to protect sensitive data. We have regenerated a fresh download link and confirmed your Admin permission tier.",
+                "retrieved_sources": [
+                    "Account Access and Security FAQ (User Roles and Access Permissions)",
+                    "Account Access and Security FAQ (Session Expiration and Inactivity Timeouts)"
+                ]
             },
             "resolution": None
         },
@@ -260,15 +284,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "In Progress",
             "created_offset_hours": 16.0,
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "High",
                 "sentiment": "Frustrated",
                 "reasoning": "Transcoding queue worker node deadlocked. SLA target of 12 hours breached by 4 hours. Requires priority supervisor notification."
             },
             "rag": {
-                "suggested_response": "Dear Fiona,\n\nWe apologize for the severe delay with your encoding pipeline. Our engineering team has cleared the hung queue workers and restarted the transcoding daemon with additional allocated capacity.",
-                "retrieved_sources": ["Technical FAQ — System Outages & Recovery", "Technical FAQ — Performance Optimization"]
+                "suggested_response": "Dear Fiona,\n\nWe apologize for the delay with your encoding pipeline. Our engineering team has cleared the hung queue workers and verified supported media formats per our Technical Support and System FAQ.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (Troubleshooting 500 Internal Server Errors and Outages)",
+                    "Technical Support and System FAQ (Supported File Formats and Upload Limits)"
+                ]
             },
             "resolution": None
         },
@@ -280,15 +307,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "status": "AI Analyzed",
             "created_offset_hours": 32.0,
             "analysis": {
-                "category": "Billing & Payments",
-                "department": "Billing",
+                "category": "Billing and Payments",
+                "department": "Billing Support",
                 "priority": "Medium",
                 "sentiment": "Neutral",
                 "reasoning": "Tax exemption document review delay. Ticket has exceeded 24-hour resolution SLA by 8 hours. Requires immediate billing specialist credit memo."
             },
             "rag": {
-                "suggested_response": "Hello Nathan,\n\nThank you for following up. We have validated your EU VAT certificate on file and applied the zero-rating retroactively to invoice INV-2026-4412, issuing a credit note for the 20% VAT amount.",
-                "retrieved_sources": ["Billing Policy — Tax Exemption & VAT", "Billing Policy — Invoice Reconciliation"]
+                "suggested_response": "Hello Nathan,\n\nThank you for following up. Under our Billing and Payment Policy (Invoices and Receipts), itemized tax adjustments can be credited directly to your account. We have reviewed your invoice INV-2026-4412 and applied the tax credit.",
+                "retrieved_sources": [
+                    "Billing and Payment Policy (Invoices and Receipts)",
+                    "Billing and Payment Policy (Billing Cycles)"
+                ]
             },
             "resolution": None
         },
@@ -303,18 +333,21 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "created_offset_hours": 28.0,
             "resolved_offset_hours": 22.0,  # Took 6.0 hours (<= 12.0h target)
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "High",
                 "sentiment": "Neutral",
                 "reasoning": "Architecture query regarding API burst limits. High priority resolved efficiently within 6 hours."
             },
             "rag": {
-                "suggested_response": "Hi Kavita,\n\nOur standard Enterprise burst rate limit is 10,000 requests per minute with a sustained rate of 2,000 req/sec per cluster IP. You can review Section 4 of our Technical FAQ for batch compression best practices.",
-                "retrieved_sources": ["Technical FAQ — Rate Limits & Timeouts", "Technical FAQ — API Integrations"]
+                "suggested_response": "Hi Kavita,\n\nUnder our Technical Support and System FAQ (API Limits and Rate Throttling), our Enterprise Plan supports 100,000 API requests per rolling 60-minute window with automated 429 throttling headers.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (API Limits and Rate Throttling)",
+                    "Technical Support and System FAQ (Supported File Formats and Upload Limits)"
+                ]
             },
             "resolution": {
-                "agent_response": "Hi Kavita,\n\nOur standard Enterprise burst rate limit is 10,000 requests per minute with a sustained rate of 2,000 req/sec per cluster IP. We have also temporarily whitelisted your staging IPs for performance load testing. Let us know if you need further adjustments.",
+                "agent_response": "Hi Kavita,\n\nUnder our Technical Support and System FAQ (API Limits and Rate Throttling), our Enterprise Plan supports 100,000 API requests per rolling 60-minute window. We have also whitelisted your telemetry staging cluster IPs. Please reach out if you need additional burst quota.",
                 "status": "Resolved"
             }
         },
@@ -322,23 +355,26 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             # Ticket 13: Medium — 24h target, created 36h ago, resolved 26h ago (took 10.0h <= 24.0h) -> MET
             "customer_name": "Oliver Twist (Boutique Software)",
             "subject": "Refund request following accidental plan downgrade",
-            "description": "I accidentally clicked downgrade to the Starter plan instead of switching billing cycles. I submitted this cancellation within 2 hours per your 30-day guarantee.",
+            "description": "I accidentally clicked downgrade to the Starter plan instead of switching billing cycles. I submitted this cancellation within 2 hours per your 14-day money-back guarantee.",
             "status": "Resolved",
             "created_offset_hours": 36.0,
             "resolved_offset_hours": 26.0,  # Took 10.0 hours (<= 24.0h target)
             "analysis": {
-                "category": "Billing & Payments",
-                "department": "Billing",
+                "category": "Refund",
+                "department": "Billing Support",
                 "priority": "Medium",
                 "sentiment": "Neutral",
-                "reasoning": "Customer eligible for full reversal under 30-day money-back refund policy. Resolved within 10 hours."
+                "reasoning": "Customer eligible for full reversal under 14-day money-back refund policy. Resolved within 10 hours."
             },
             "rag": {
-                "suggested_response": "Hello Oliver,\n\nUnder our 30-day money-back guarantee (Refund Policy Section 1), you are fully entitled to a complete reversal. We have restored your Pro subscription features and processed the refund.",
-                "retrieved_sources": ["Refund Policy — 30-Day Money-Back Guarantee", "Subscription Policy — Plan Downgrades"]
+                "suggested_response": "Hello Oliver,\n\nUnder Section 1 of our Refund and Cancellation Policy (14-Day Money-Back Guarantee), new subscription purchases are 100% refundable within 14 calendar days. We have restored your Pro subscription features and processed the refund.",
+                "retrieved_sources": [
+                    "Refund and Cancellation Policy (14-Day Money-Back Guarantee)",
+                    "Subscription Plans and Upgrade Policy (Downgrading Your Subscription)"
+                ]
             },
             "resolution": {
-                "agent_response": "Hello Oliver,\n\nUnder our 30-day money-back guarantee (Refund Policy Section 1), we have restored your previous Pro plan status with zero disruption and refunded the downgrade transaction to your card ending in 8112.",
+                "agent_response": "Hello Oliver,\n\nUnder Section 1 of our Refund and Cancellation Policy (14-Day Money-Back Guarantee), we have restored your previous Pro plan status with zero disruption and refunded the transaction to your original payment method.",
                 "status": "Resolved"
             }
         },
@@ -351,18 +387,21 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "created_offset_hours": 60.0,
             "resolved_offset_hours": 42.0,  # Took 18.0 hours (<= 48.0h target)
             "analysis": {
-                "category": "Account Management",
-                "department": "Account Management",
+                "category": "Account and Login",
+                "department": "Account Support",
                 "priority": "Low",
                 "sentiment": "Positive",
                 "reasoning": "Routine administrative ownership transfer. Completed in 18 hours well within 48h Low SLA."
             },
             "rag": {
-                "suggested_response": "Hi Chloe,\n\nTo transfer primary organization ownership, the current owner can navigate to Organization Settings > Team > Roles and select 'Promote to Owner'. Both parties will receive an email confirmation to finalize the change.",
-                "retrieved_sources": ["Account FAQ — Account Ownership Transfer", "Account FAQ — Security Credentials"]
+                "suggested_response": "Hi Chloe,\n\nUnder Section 5 of our Account Access and Security FAQ (User Roles and Access Permissions), organization Owners can assign roles and transfer primary administrative authority under Account Settings > Team Members.",
+                "retrieved_sources": [
+                    "Account Access and Security FAQ (User Roles and Access Permissions)",
+                    "Account Access and Security FAQ (Two-Factor Authentication (2FA))"
+                ]
             },
             "resolution": {
-                "agent_response": "Hi Chloe,\n\nWe have verified authorization from both email addresses and completed the organization owner transfer to your incoming CFO. Confirmation receipts have been delivered to both accounts.",
+                "agent_response": "Hi Chloe,\n\nWe have verified authorization from both email addresses and completed the organization owner transfer to your incoming CFO per our User Roles and Access Permissions policy. Receipts have been delivered to both accounts.",
                 "status": "Resolved"
             }
         },
@@ -375,15 +414,18 @@ def seed_demo_dataset(db_path: str = DEFAULT_DB_PATH) -> None:
             "created_offset_hours": 10.0,
             "resolved_offset_hours": 7.5,  # Took 2.5 hours (<= 4.0h target)
             "analysis": {
-                "category": "Technical Support",
+                "category": "Technical Issue",
                 "department": "Technical Support",
                 "priority": "Critical",
-                "sentiment": "Urgent",
+                "sentiment": "Frustrated",
                 "reasoning": "Critical outage resolved within 2.5 hours via upstream BGP reroute. SLA Met."
             },
             "rag": {
-                "suggested_response": "Devon,\n\nOur network engineering team identified an upstream BGP routing failure affecting the EU-Central gateway. Traffic has been diverted to our failover route and DNS health checks have returned to 100% healthy.",
-                "retrieved_sources": ["Technical FAQ — System Outages & Recovery", "Technical FAQ — Infrastructure SLA"]
+                "suggested_response": "Devon,\n\nOur network engineering team identified an upstream BGP routing failure affecting the EU-Central gateway. In accordance with our Technical Support and System FAQ, traffic has been diverted to our failover ingress route.",
+                "retrieved_sources": [
+                    "Technical Support and System FAQ (Troubleshooting 500 Internal Server Errors and Outages)",
+                    "Technical Support and System FAQ (API Limits and Rate Throttling)"
+                ]
             },
             "resolution": {
                 "agent_response": "Devon,\n\nOur network engineering team rerouted upstream transit links and resolved the DNS timeouts within 2.5 hours. All EU-Central ingress nodes are fully operational and verified by our monitoring suite.",
