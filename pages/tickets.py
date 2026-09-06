@@ -102,31 +102,17 @@ def render_tickets_page():
     st.caption("Inspect, triage, monitor SLA deadlines, review AI responses, and resolve customer support tickets")
 
     # Clean Inline Counter Badges with SLA status awareness
-    badge_html = f"""
-    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; margin-bottom: 8px;">
-        <span style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #94a3b8;">
-            Total: <b style="color: #f1f5f9;">{len(tickets)}</b>
-        </span>
-        <span style="background-color: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #4ade80;">
-            AI Analyzed: <b>{analyzed_count}</b>
-        </span>
-        <span style="background-color: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #34d399;">
-            Resolved: <b>{resolved_count}</b>
-        </span>
-    """
+    badges = [
+        f'<span style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #94a3b8;">Total: <b style="color: #f1f5f9;">{len(tickets)}</b></span>',
+        f'<span style="background-color: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.25); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #4ade80;">AI Analyzed: <b>{analyzed_count}</b></span>',
+        f'<span style="background-color: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #34d399;">Resolved: <b>{resolved_count}</b></span>',
+    ]
     if at_risk_count > 0:
-        badge_html += f"""
-        <span style="background-color: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #fbbf24;">
-            🟡 At Risk: <b>{at_risk_count}</b>
-        </span>
-        """
+        badges.append(f'<span style="background-color: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #fbbf24;">🟡 At Risk: <b>{at_risk_count}</b></span>')
     if breached_count > 0:
-        badge_html += f"""
-        <span style="background-color: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #f87171;">
-            🔴 Breached: <b>{breached_count}</b>
-        </span>
-        """
-    badge_html += "</div>"
+        badges.append(f'<span style="background-color: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; color: #f87171;">🔴 Breached: <b>{breached_count}</b></span>')
+
+    badge_html = f'<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; margin-bottom: 8px;">{"".join(badges)}</div>'
     st.markdown(badge_html, unsafe_allow_html=True)
 
     st.divider()
@@ -257,12 +243,7 @@ def render_tickets_page():
             st.markdown(f"<div style='font-size: 0.82rem; color: #94a3b8;'>Customer: <b style='color: #f1f5f9;'>{ticket['customer_name']}</b> &nbsp;•&nbsp; Submitted: <b>{ticket['created_at']}</b></div>", unsafe_allow_html=True)
         with h_col2:
             st.markdown(
-                f"""
-                <div style='text-align: right; padding-top: 4px; display: flex; justify-content: flex-end; gap: 6px;'>
-                    {get_status_badge(ticket['status'])}
-                    {get_sla_badge(ticket['sla_status'])}
-                </div>
-                """,
+                f"<div style='text-align: right; padding-top: 4px; display: flex; justify-content: flex-end; gap: 6px;'>{get_status_badge(ticket['status'])} {get_sla_badge(ticket['sla_status'])}</div>",
                 unsafe_allow_html=True
             )
 
@@ -318,11 +299,7 @@ def render_tickets_page():
             banner_icon = "🟢"
 
         st.markdown(
-            f"""
-            <div style="background-color: {banner_bg}; border: 1px solid {banner_border}; border-radius: 6px; padding: 9px 12px; margin-top: 8px; font-size: 0.84rem; color: {banner_color};">
-                <b>{banner_icon} Escalation Recommendation:</b> {rec_text}
-            </div>
-            """,
+            f'<div style="background-color: {banner_bg}; border: 1px solid {banner_border}; border-radius: 6px; padding: 9px 12px; margin-top: 8px; font-size: 0.84rem; color: {banner_color};"><b>{banner_icon} Escalation Recommendation:</b> {rec_text}</div>',
             unsafe_allow_html=True
         )
 
@@ -488,11 +465,7 @@ def render_tickets_page():
         # Resolution Status Banner if Resolved
         if is_resolved and resolution_rec:
             st.markdown(
-                f"""
-                <div style="background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 0.85rem; color: #6ee7b7;">
-                    <b>Ticket Resolved</b> • Resolution approved at {resolution_rec.get('resolved_at', 'Recorded')} • SLA {ticket['sla_status']}
-                </div>
-                """,
+                f'<div style="background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 0.85rem; color: #6ee7b7;"><b>Ticket Resolved</b> • Resolution approved at {resolution_rec.get("resolved_at", "Recorded")} • SLA {ticket["sla_status"]}</div>',
                 unsafe_allow_html=True
             )
 
